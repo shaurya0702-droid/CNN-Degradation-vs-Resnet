@@ -68,9 +68,9 @@ In a plain CNN, learning H(x) = x requires precise weight configuration with no 
 - Epochs: 50
 - Random seed: 42
 
-### ⚠️ What This Experiment Can and Cannot Claim
+###  What This Experiment Claim
 
-This is a **comparative experiment**, not a perfectly controlled one. CNN and ResNet differ in more than skip connections:
+This is a **comparative experiment**. CNN and ResNet differ in more than skip connections:
 
 | Difference | CNN | ResNet |
 |---|---|---|
@@ -209,23 +209,5 @@ CNN-56 has more parameters than CNN-20 yet performs worse — demonstrating that
 
 ---
 
-## ❓ Interview Questions — Prepared Answers
-
-**Q: Why does CNN-56 having more parameters but worse accuracy prove it's an optimization problem?**  
-If the problem were capacity, more parameters would help. They didn't — they made things worse. The only remaining explanation is that the network has the capacity but cannot *learn* to use it correctly at depth. That is optimization failure by definition.
-
-**Q: Why does "worse on training data" prove it's not overfitting?**  
-Overfitting means: good training accuracy, bad test accuracy. Here, training accuracy is also worse. The model is failing to minimize its own training objective. That is not overfitting — it is optimization failure.
-
-**Q: Why doesn't augmentation fix CNN-56?**  
-Augmentation helps generalization. Degradation is an optimization failure — the model cannot minimize *training* loss. Augmentation has no effect on gradient flow or the optimization landscape.
-
-**Q: Your CNN and ResNet have different param counts — doesn't that invalidate the comparison?**  
-Partially, and this is documented as a known limitation. But Claim 1 (CNN-56 < CNN-20) is self-contained — it involves only the CNN family and stands independently of any ResNet comparison.
-
-**Q: What would happen at 100 layers?**  
-Plain CNN: severe degradation. Near-zero gradient signal in early layers. Trains worse than a 20-layer version. ResNet: the additive identity path remains intact at any depth — demonstrated up to 1000+ layers in the paper.
-
----
 
 *Reference: He, K., Zhang, X., Ren, S., & Sun, J. (2016). Deep Residual Learning for Image Recognition. CVPR 2016.*
